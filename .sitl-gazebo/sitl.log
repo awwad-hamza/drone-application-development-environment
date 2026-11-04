@@ -13,6 +13,7 @@ bind port 5763 for SERIAL2
 SERIAL2 on TCP port 5763
 No JSON sensor message received, resending servos
 No JSON sensor message received, resending servos
+No JSON sensor message received, resending servos
 
 JSON received:
 	timestamp

@@ -27,3 +27,7 @@ drone-takeoff-land() {
     python3 "$X650_REPO_ROOT/scripts/takeoff_land.py" \
         --hover-seconds "${1:-5}"
 }
+
+drone-real-mavros() {
+    bash /workspaces/x650-autonomy/.devcontainer/scripts/start-real-mavros "$@"
+}

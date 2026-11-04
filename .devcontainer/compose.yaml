@@ -19,7 +19,6 @@ services:
       - gazebo-cache:/root/.gz
     devices:
       - /dev/dri:/dev/dri
-      - /dev/serial/by-id/usb-FTDI_FT231X_USB_UART_DU0ENGTK-if00-port0:/dev/ttyUSB0
     working_dir: /workspaces/x650-autonomy
     command: sleep infinity
 volumes:

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -eo pipefail
+source /opt/ros/humble/setup.bash
+
+exec ros2 run mavros mavros_node --ros-args \
+  -p fcu_url:='serial:///dev/ttyUSB0:57600' \
+  -p system_id:=255 \
+  -p "plugin_allowlist:=['sys_status','command','imu','global_position','local_position','setpoint_position','param','rc_io']" \
+  "$@"

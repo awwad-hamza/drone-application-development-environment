@@ -31,3 +31,21 @@ drone-takeoff-land() {
 drone-real-mavros() {
     bash /workspaces/x650-autonomy/.devcontainer/scripts/start-real-mavros "$@"
 }
+
+drone-disarm() (
+    source /opt/ros/humble/setup.bash || exit 1
+    ros2 service call /mavros/cmd/arming mavros_msgs/srv/CommandBool \
+        '{value: false}'
+)
+drone-real-takeoff-land() {
+    local fcu
+    fcu=$(timeout 5s ros2 param get /mavros_node fcu_url) || return 1
+    case "$fcu" in
+        'String value is: serial://'*) ;;
+        *)
+            printf 'Start drone-real-mavros first.\n' >&2
+            return 1
+            ;;
+    esac
+    python3 "$X650_REPO_ROOT/scripts/takeoff_land_real.py" "$@"
+}

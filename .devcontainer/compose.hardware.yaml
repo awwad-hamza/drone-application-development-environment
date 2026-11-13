@@ -1,0 +1,4 @@
+services:
+  x650-dev:
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0

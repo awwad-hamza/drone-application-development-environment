@@ -6,7 +6,7 @@ The current setup uses ROS 2 Humble, ArduCopter 4.5.7, MAVROS, and Gazebo Harmon
 
 ## Basic Setup
 
-Prerequisites: an Intel/AMD x86_64 Linux PC, Docker Engine with Compose v2,
+Prerequisites: Docker Engine with Compose v2,
 VS Code Dev Containers, a running graphical desktop, and host xauth.
 
 
@@ -54,18 +54,45 @@ drone-rc
 The controller is in [`scripts/keyboard_rc.py`](scripts/keyboard_rc.py) and can be modified for your needs. It tests RC input in the simulator; it does not simulate a physical radio link, receiver wiring, or radio signal loss.
 
 ### Check status and request arming
-Use this shortcut to view the MAVROS connection, mode, and armed state:
+Use this shortcut to view the MAVROS connection, mode, and armed state: (This command works for both the simulation and the real drone)
 ```bash
 drone-status
 ```
-To request ALT_HOLD mode and arming in SITL:
+To request ALT_HOLD mode and arming (This command works for both the simulation and the real drone):
 ```bash
 drone-arm
 ```
 This sends an arming request; it does not guarantee the vehicle will arm. Check drone-status for `mode: ALT_HOLD` and `armed: true` before increasing throttle. Wait for estimator and GPS initialization first.
 
+To disarm simply:
+```
+drone-disarm
+```
+
 Example Script that takes off, hovers for 5 seconds by default, then lands (you can change the hover time as a parameter, example: 30):
 ```bash
 drone-takeoff-land 30
+```
+
+### Physical Drone Scripts
+
+Plug the USB telemetry radio into your computer. In the dev container, start MAVROS and leave it running:
+```
+drone-real-mavros
+```
+MAVROS opens the USB radio at `57600` baud. The radio sends MAVLink messages wirelessly to the radio connected to the Pixhawk. Your scripts communicate with MAVROS through ROS 2 topics and services.
+
+
+In a second container terminal, use these commands to view status, arm in `ALT_HOLD`, or disarm. The same commands also work in simulation when the simulation MAVROS launcher is running.
+```
+drone status
+drone-arm
+drone-disarm
+```
+
+For the automated takeoff and landing sequence, start with the drone disarmed and select **GUIDED** on the radio controller.:
+
+```
+drone-real-takeoff-land 20
 ```
  

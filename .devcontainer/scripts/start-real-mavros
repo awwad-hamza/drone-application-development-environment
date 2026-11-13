@@ -1,9 +1,21 @@
 #!/usr/bin/env bash
 set -eo pipefail
+
 source /opt/ros/humble/setup.bash
 
+radio="${X650_RADIO_DEVICE:-/host-dev/ttyUSB0}"
+
+if [[ ! -c "$radio" ]]; then
+    echo "Telemetry radio not found: $radio" >&2
+    echo "Plug it in, then run drone-real-mavros again." >&2
+    echo "If it has another device name, specify it like this:" >&2
+    echo "X650_RADIO_DEVICE=/host-dev/ttyUSB1 drone-real-mavros" >&2
+    exit 1
+fi
+
 exec ros2 run mavros mavros_node --ros-args \
-  -p fcu_url:='serial:///dev/ttyUSB0:57600' \
-  -p system_id:=255 \
-  -p "plugin_allowlist:=['sys_status','command','imu','global_position','local_position','setpoint_position','param','rc_io']" \
-  "$@"
+    -p "fcu_url:=serial://${radio}:57600" \
+    -p system_id:=255 \
+    -p gcs_url:='udp://127.0.0.1:14561@127.0.0.1:14560' \
+    -p "plugin_allowlist:=['sys_status','command','imu','global_position','local_position','setpoint_position','param','rc_io']" \
+    "$@"

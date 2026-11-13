@@ -17,9 +17,13 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:ro
       - ./.Xauthority:/tmp/container.xauth:ro
       - gazebo-cache:/root/.gz
+      - /dev:/host-dev:ro
+    device_cgroup_rules:
+      - "c 188:* rw"
     devices:
       - /dev/dri:/dev/dri
     working_dir: /workspaces/x650-autonomy
     command: sleep infinity
+
 volumes:
   gazebo-cache:

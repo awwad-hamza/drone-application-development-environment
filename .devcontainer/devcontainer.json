@@ -6,7 +6,11 @@
   "shutdownAction": "stopCompose",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-iot.vscode-ros", "ms-python.python", "ms-vscode.cpptools"]
+      "extensions": [
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "ms-vscode.cpptools"
+      ]
     }
   }
 }

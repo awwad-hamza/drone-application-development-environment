@@ -134,13 +134,13 @@ def main():
             raise RuntimeError(f"GUIDED arm request failed: {arm_response}")
         wait_for(lambda: state.armed, 8, "Arming was not confirmed")
         print("Taking off to 5 m", flush=True)
-        if not call(takeoff, CommandTOL.Request(altitude=5.0)).success:
+        if not call(takeoff, CommandTOL.Request(altitude=2.0)).success:
             raise RuntimeError("Pixhawk rejected takeoff")
 
         def reached_altitude():
             if not state.armed or not altitude_ready():
                 raise RuntimeError("Aircraft disarmed or altitude telemetry went stale")
-            return altitude >= 4.7
+            return altitude >= 1.7
 
         wait_for(reached_altitude, 45, "Target altitude was not reached")
         print(f"Hovering for {args.hover_seconds:g} seconds", flush=True)

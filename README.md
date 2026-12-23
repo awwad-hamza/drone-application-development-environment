@@ -85,7 +85,7 @@ MAVROS opens the USB radio at `57600` baud. The radio sends MAVLink messages wir
 
 In a second container terminal, use these commands to view status, arm in `ALT_HOLD`, or disarm. The same commands also work in simulation when the simulation MAVROS launcher is running.
 ```
-drone status
+drone-status
 drone-arm
 drone-disarm
 ```

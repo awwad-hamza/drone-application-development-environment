@@ -49,3 +49,16 @@ drone-real-takeoff-land() {
     esac
     python3 "$X650_REPO_ROOT/scripts/takeoff_land_real.py" "$@"
 }
+
+drone-real-flight-pattern() {
+    local fcu
+    fcu=$(timeout 5s ros2 param get /mavros_node fcu_url) || return 1
+    case "$fcu" in
+        'String value is: serial://'*) ;;
+        *)
+            printf 'Start drone-real-mavros first.\n' >&2
+            return 1
+            ;;
+    esac
+    python3 "$X650_REPO_ROOT/scripts/flight_pattern_real.py" "$@"
+}
